@@ -150,7 +150,7 @@ export default function WholesaleDistributorsPage() {
                   <div>
                     <div className="text-sm font-semibold text-slate-900">Address</div>
                     <p className="mt-2 text-sm text-slate-600">131-10 Avery Ave</p>
-                    <p className="text-sm text-slate-600">Queens, NY 11434</p>
+                    <p className="text-sm text-slate-600">Flushing, NY 11355</p>
                   </div>
 
                   <div>
