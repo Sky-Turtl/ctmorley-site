@@ -38,6 +38,28 @@ export function getProductDetail(productFamilies, activeProductId) {
     );
   };
 
+  const applyVerifiedVoltage = (specs) => {
+    const verified = family.detailVoltages?.[model];
+    if (!Array.isArray(verified) || verified.length === 0) return specs;
+
+    const result = [];
+    let inserted = false;
+
+    for (const spec of specs) {
+      if (spec.label === "Voltage") {
+        if (!inserted) {
+          result.push(...verified);
+          inserted = true;
+        }
+      } else {
+        result.push(spec);
+      }
+    }
+
+    if (!inserted) result.push(...verified);
+    return result;
+  };
+
   if (selectionType === "indoor") {
     const unit =
       family.indoorUnits?.find((item) => item.model === model) || null;
@@ -50,7 +72,7 @@ export function getProductDetail(productFamilies, activeProductId) {
         title: model,
         subtitle: `${family.title} · Indoor Unit`,
         description: family.description,
-        specs: [...baseSpecs, { label: "Model", value: model }],
+        specs: applyVerifiedVoltage([...baseSpecs, { label: "Model", value: model }]),
         dimensions: getModelData("dimensions"),
         pipeSizes: getModelData("pipeSizes"),
         operatingRanges: getModelData("operatingRanges"),
@@ -92,7 +114,7 @@ export function getProductDetail(productFamilies, activeProductId) {
       title: unit.model,
       subtitle: `${family.title} · Indoor Unit`,
       description: family.description,
-      specs,
+      specs: applyVerifiedVoltage(specs),
       dimensions:
         unit.dimensions ??
         getModelData("dimensions") ??
@@ -126,11 +148,11 @@ export function getProductDetail(productFamilies, activeProductId) {
     title: model,
     subtitle: `${family.title} · ${formatGroupLabel(selectionType)}`,
     description: family.description,
-    specs: [
+    specs: applyVerifiedVoltage([
       ...baseSpecs,
       { label: "Model", value: model },
       { label: "Configuration", value: formatGroupLabel(selectionType) },
-    ],
+    ]),
     dimensions: getModelData("dimensions") ?? [],
     pipeSizes: getModelData("pipeSizes") ?? [],
     operatingRanges: getModelData("operatingRanges") ?? [],

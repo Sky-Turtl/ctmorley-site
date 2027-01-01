@@ -1761,6 +1761,126 @@ const productFamiliesR410A = Object.fromEntries(
   })
 );
 
+// Confirmed OEM dimensions for the four R454B standalone AHUs.
+Object.assign(productFamiliesR454B["residential-shared-ahu"].dimensions, {
+  "MIU-B18V-2": {
+    Indoor: { width: "17.52", depth: "21.02", height: "45" },
+  },
+  "MIU-B24V-2": {
+    Indoor: { width: "17.52", depth: "21.02", height: "45" },
+  },
+  "MIU-B30V-2": {
+    Indoor: { width: "21.02", depth: "21.02", height: "49.02" },
+  },
+  "MIU-B36V-2": {
+    Indoor: { width: "21.02", depth: "21.02", height: "49.02" },
+  },
+});
+
+// Exact product-page values checked against the final corrected R454B PDFs.
+// Applied after the R410A catalog is generated so its data is unaffected.
+const verifiedR454BPageDetails = [
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B09W-1 / MOU-B09G-1", "voltage": [{"label": "Voltage", "value": "115 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B12W-1 / MOU-B12G-1", "voltage": [{"label": "Voltage", "value": "115 V"}], "dimensions": {"Indoor": {"width": "31 9/16", "depth": "7 7/8", "height": "11 5/8"}}},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B09GW-2 / MOU-B09G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B12GW-2 / MOU-B12G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "31 9/16", "depth": "7 7/8", "height": "11 5/8"}}},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B18GW-2 / MOU-B18G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Outdoor": {"width": "31 11/16", "depth": "13", "height": "21 13/16"}}},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B24GW-2 / MOU-B24G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B30W-2 / MOU-B30G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "49 9/16", "depth": "11 3/16", "height": "14 1/4"}, "Outdoor": {"width": "37 1/4", "depth": "16 3/16", "height": "31 7/8"}}},
+  {"family": "residential-single-zone-wall-mounted", "group": "standard", "model": "MIU-B36W-2 / MOU-B36G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "49 9/16", "depth": "11 3/16", "height": "14 1/4"}, "Outdoor": {"width": "37 1/4", "depth": "16 3/16", "height": "31 7/8"}}},
+  {"family": "residential-single-zone-wall-mounted", "group": "extreme", "model": "MIU-B09W-2 / MOU-B09H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "extreme", "model": "MIU-B12W-2 / MOU-B12H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "extreme", "model": "MIU-B18W-2 / MOU-B18H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "extreme", "model": "MIU-B24W-2 / MOU-B24H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-single-zone-wall-mounted", "group": "extreme", "model": "MIU-B33HW-2 / MOU-B33H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "49 5/8", "depth": "11 3/16", "height": "14 1/4"}}},
+  {"family": "residential-multi-zone-outdoor", "group": "standard", "model": "MOU-3B18G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "standard", "model": "MOU-4B27G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "standard", "model": "MOU-5B36G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "standard", "model": "MOU-6B48G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "standard", "model": "MOU-6B60G-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "extreme", "model": "MOU-3B18H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "extreme", "model": "MOU-4B27H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "extreme", "model": "MOU-5B36H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "extreme", "model": "MOU-6B48H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-multi-zone-outdoor", "group": "extreme", "model": "MOU-6B55H-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-wall-mounted", "group": "indoor", "model": "MIU-B06W-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-wall-mounted", "group": "indoor", "model": "MIU-B09W-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-wall-mounted", "group": "indoor", "model": "MIU-B12W-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-wall-mounted", "group": "indoor", "model": "MIU-B18W-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-wall-mounted", "group": "indoor", "model": "MIU-B24W-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-ducted", "group": "indoor", "model": "MIU-B09D-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "27 1/2", "depth": "29 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-ducted", "group": "indoor", "model": "MIU-B12D-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "27 1/2", "depth": "29 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-ducted", "group": "indoor", "model": "MIU-B18D-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "39 3/8", "depth": "29 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-ducted", "group": "indoor", "model": "MIU-B24D-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "39 3/8", "depth": "29 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-one-way-cassette", "group": "indoor", "model": "MIU-B09CO-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "50 1/4", "depth": "13 1/4", "height": "9"}}},
+  {"family": "residential-shared-one-way-cassette", "group": "indoor", "model": "MIU-B12CO-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "50 1/4", "depth": "13 1/4", "height": "9"}}},
+  {"family": "residential-shared-one-way-cassette", "group": "indoor", "model": "MIU-B18CO-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "50 1/4", "depth": "13 1/4", "height": "9"}}},
+  {"family": "residential-shared-four-way-cassette", "group": "indoor", "model": "MIU-B09C-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "22 1/2", "depth": "22 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-four-way-cassette", "group": "indoor", "model": "MIU-B12C-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "22 1/2", "depth": "22 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-four-way-cassette", "group": "indoor", "model": "MIU-B18C-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "22 1/2", "depth": "22 1/2", "height": "9 5/8"}}},
+  {"family": "residential-shared-four-way-cassette", "group": "indoor", "model": "MIU-B24C-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "32 5/8", "depth": "32 5/8", "height": "8 1/8"}}},
+  {"family": "residential-shared-floor-mounted", "group": "indoor", "model": "MIU-B12F-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "31 1/4", "depth": "7 7/8", "height": "24 1/2"}}},
+  {"family": "residential-shared-floor-mounted", "group": "indoor", "model": "MIU-B16F-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "31 1/4", "depth": "7 7/8", "height": "24 1/2"}}},
+  {"family": "residential-shared-floor-mounted", "group": "indoor", "model": "MIU-B18F-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "42", "depth": "26 5/8", "height": "9 1/4"}}},
+  {"family": "residential-shared-floor-mounted", "group": "indoor", "model": "MIU-B24F-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "dimensions": {"Indoor": {"width": "42", "depth": "26 5/8", "height": "9 1/4"}}},
+  {"family": "residential-shared-ahu", "group": "indoor", "model": "MIU-B18V-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-ahu", "group": "indoor", "model": "MIU-B24V-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-ahu", "group": "indoor", "model": "MIU-B30V-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-shared-ahu", "group": "indoor", "model": "MIU-B36V-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}]},
+  {"family": "residential-a-coil", "group": "indoor", "model": "MAC-B3617", "voltage": [{"label": "Voltage", "value": "24 V"}]},
+  {"family": "residential-a-coil", "group": "indoor", "model": "MAC-B4821", "voltage": [{"label": "Voltage", "value": "24 V"}]},
+  {"family": "residential-a-coil", "group": "indoor", "model": "MAC-B6024", "voltage": [{"label": "Voltage", "value": "24 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "standard", "model": "MIU-B24V-4 / MOU-B24V-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "standard", "model": "MIU-B30V-4 / MOU-B30V-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "standard", "model": "MIU-B36V-4 / MOU-B36V-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "standard", "model": "MIU-B48V-4 / MOU-B48V-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "standard", "model": "MIU-B60V-4 / MOU-B60V-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "extreme", "model": "MIU-B24V-4 / MOU-B24VH-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "extreme", "model": "MIU-B30V-4 / MOU-B30VH-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "extreme", "model": "MIU-B36V-4 / MOU-B36VH-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "extreme", "model": "MIU-B48V-4 / MOU-B48VH-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-condenser-outdoor", "group": "extreme", "model": "MIU-B60V-4 / MOU-B55VH-4", "voltage": [{"label": "Indoor Voltage", "value": "115/208/230 V"}, {"label": "Outdoor Voltage", "value": "208/230 V"}]},
+  {"family": "light-commercial-cassette", "group": "standard", "model": "MIU-B36LC-2 / MOU-B36L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-cassette", "group": "standard", "model": "MIU-B48LC-2 / MOU-B48L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-cassette", "group": "extreme", "model": "MIU-B36LC-2 / MOU-B36LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-cassette", "group": "extreme", "model": "MIU-B48LC-2 / MOU-B48LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-ducted", "group": "standard", "model": "MIU-B36LD-2 / MOU-B36L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-ducted", "group": "standard", "model": "MIU-B48LD-2 / MOU-B48L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-ducted", "group": "standard", "model": "MIU-B60LD-2 / MOU-B60L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-ducted", "group": "extreme", "model": "MIU-B36LD-2 / MOU-B36LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-ducted", "group": "extreme", "model": "MIU-B48LD-2 / MOU-B48LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-ducted", "group": "extreme", "model": "MIU-B60LD-2 / MOU-B55LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-floor-mounted", "group": "standard", "model": "MIU-B36LF-2 / MOU-B36L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-floor-mounted", "group": "standard", "model": "MIU-B48LF-2 / MOU-B48L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-floor-mounted", "group": "standard", "model": "MIU-B60LF-2 / MOU-B60L-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-13, 122], "c": [-25, 50]}, "Heating": {"f": [-13, 75], "c": [-25, 24]}}},
+  {"family": "light-commercial-floor-mounted", "group": "extreme", "model": "MIU-B36LF-2 / MOU-B36LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-floor-mounted", "group": "extreme", "model": "MIU-B48LF-2 / MOU-B48LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+  {"family": "light-commercial-floor-mounted", "group": "extreme", "model": "MIU-B60LF-2 / MOU-B55LH-2", "voltage": [{"label": "Voltage", "value": "208/230 V"}], "operatingRanges": {"Cooling": {"f": [-22, 122], "c": [-30, 50]}, "Heating": {"f": [-22, 75], "c": [-30, 24]}}},
+];
+
+for (const entry of verifiedR454BPageDetails) {
+  const family = productFamiliesR454B[entry.family];
+  if (!family) continue;
+
+  if (entry.voltage) {
+    family.detailVoltages ??= {};
+    family.detailVoltages[entry.model] = entry.voltage;
+  }
+
+  if (entry.dimensions) {
+    const existing =
+      family.dimensions?.[entry.group]?.[entry.model] ??
+      family.dimensions?.[entry.model];
+
+    if (existing) Object.assign(existing, entry.dimensions);
+  }
+
+  if (entry.operatingRanges) {
+    family.operatingRanges ??= {};
+    family.operatingRanges[entry.model] = entry.operatingRanges;
+  }
+}
+
 if (productFamiliesR410A["residential-multi-zone-outdoor-r410a"]) {
   productFamiliesR410A["residential-multi-zone-outdoor-r410a"].outdoorUnits =
     residentialMultiZoneOutdoorUnitsR410A;
