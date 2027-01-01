@@ -205,24 +205,6 @@ export default function ProductDetailPage() {
     return partialMatch;
   };
 
-  // Return a submittal only when a filename matches the model exactly (no
-  // partial matches). Used to prefer a unit's own standalone submittal over a
-  // combined pairing sheet.
-  const getExactSubmittalUrl = (name) => {
-    if (!name) return null;
-
-    const normalizedTarget = normalizeSubmittalKey(name);
-
-    for (const [path, module] of Object.entries(submittals)) {
-      const fileName = path.split("/").pop().replace(/\.pdf$/i, "");
-      if (normalizeSubmittalKey(fileName) === normalizedTarget) {
-        return module?.default || module;
-      }
-    }
-
-    return null;
-  };
-
   const getPairedSubmittalUrl = (indoorModel, outdoorModel) => {
     if (!indoorModel || !outdoorModel) return null;
 
@@ -284,10 +266,7 @@ export default function ProductDetailPage() {
   const submittalUrl = (() => {
     if (isPairingPage) {
       if (pairingModels.indoor && pairingModels.outdoor) {
-        // Prefer the wall unit's own standalone submittal when one exists;
-        // otherwise fall back to the combined pairing submittal.
-        const standalone = getExactSubmittalUrl(pairingModels.indoor);
-        if (standalone) return standalone;
+        // A system pairing must link to the PDF for BOTH models.
         return getPairedSubmittalUrl(pairingModels.indoor, pairingModels.outdoor);
       }
     } else if (selectionType === "indoor") {
@@ -623,7 +602,7 @@ export default function ProductDetailPage() {
                 </div>
               </>
             )}
-            {ports && Object.keys(ports).length > 0 && (
+            {Number.isFinite(ports) && ports > 0 && (
               <>
                 <h2 className="mt-6 text-lg font-semibold text-slate-900">
                   Ports
@@ -643,7 +622,7 @@ export default function ProductDetailPage() {
               </>
             )}
 
-            {mca && Object.keys(mca).length > 0 && (
+            {Number.isFinite(mca) && mca > 0 && (
               <>
                 <h2 className="mt-6 text-lg font-semibold text-slate-900">
                   Electrical
